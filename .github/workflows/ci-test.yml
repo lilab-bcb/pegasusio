@@ -20,6 +20,11 @@ jobs:
         exclude:
           - python-version: '3.11'
             zarr_version: '3'
+          # Zarr 2 requires a Numcodecs version without wheels for Python 3.14 or 3.15.
+          - python-version: '3.14'
+            zarr_version: '2'
+          - python-version: '3.15'
+            zarr_version: '2'
 
     steps:
     - uses: actions/checkout@v2
