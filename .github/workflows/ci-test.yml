@@ -39,7 +39,8 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        python -m pip install flake8 pytest setuptools wheel
+        # scverse-misc imports typing_extensions on Python 3.13 without declaring it.
+        python -m pip install flake8 pytest setuptools wheel "typing-extensions>=4.13; python_version == '3.13'"
         if [[ "${{ matrix.zarr_version }}" == "3" ]]; then
           python -m pip install "zarr>=3.1,<4" anndata
         else
