@@ -2,11 +2,11 @@
 set -euo pipefail
 
 readonly project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-readonly cibuildwheel_version="${CIBUILDWHEEL_VERSION:-4.1.1}"
+readonly cibuildwheel_version="${CIBUILDWHEEL_VERSION:-4.3.5}"
 
 # Match the Python versions supported by this project. cibuildwheel builds in
 # manylinux containers and repairs each wheel with auditwheel automatically.
-export CIBW_BUILD="${CIBW_BUILD:-cp311-manylinux_x86_64 cp312-manylinux_x86_64 cp313-manylinux_x86_64 cp314-manylinux_x86_64}"
+export CIBW_BUILD="${CIBW_BUILD:-cp311-manylinux_x86_64 cp312-manylinux_x86_64 cp313-manylinux_x86_64 cp314-manylinux_x86_64 cp315-manylinux_x86_64}"
 
 cd "$project_dir"
 

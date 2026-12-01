@@ -1,7 +1,7 @@
 Installation
 ==============
 
-PegasusIO is released on PyPI_, and can be installed using pip::
+PegasusIO supports Python 3.11 through 3.15. It is released on PyPI_ and can be installed using pip::
 
    pip install pegasusio
 
