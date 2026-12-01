@@ -1,6 +1,7 @@
 import sys
 import logging
 import warnings
+from importlib.metadata import version, PackageNotFoundError
 
 
 logger = logging.getLogger(__name__)
@@ -30,11 +31,6 @@ from .aggr_data import AggrData, _fillna
 from .readwrite import infer_file_type, read_input, write_output, write_scp_file
 from .data_aggregation import aggregate_matrices
 from .hdf5_utils import read_molecule_info
-
-try:
-    from importlib.metadata import version, PackageNotFoundError
-except ImportError:  # < Python 3.8: Use backport module
-    from importlib_metadata import version, PackageNotFoundError
 
 try:
     __version__ = version(__name__)
