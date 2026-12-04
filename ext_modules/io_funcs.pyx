@@ -496,7 +496,7 @@ cpdef tuple read_fcs(char* fcs_file):
                 if PBsview[pos] > 4:
                     fclose(fi)
                     raise NotImplementedError(f"Current implementation requires that {keyword} be no more than 4 bytes for $DATATYPE '{datatype}'!")
-                bmview[pos] = 2 ** (PRsview[pos] - 1).bit_length() - 1
+                bmview[pos] = 2 ** (<long long>PRsview[pos] - 1).bit_length() - 1
             else:
                 # datatype must be 'A'
                 if PBsview[pos] > 9:

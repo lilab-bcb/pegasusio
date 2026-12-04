@@ -19,6 +19,8 @@ cpdef tuple split_barcode_channel(str[:] arr):
 
     for i in range(size):
         res = arr[i].rsplit(sep = '-', maxsplit = 1)
+        if len(res) < 2:
+            raise ValueError(f"Barcode '{arr[i]}' does not contain a channel suffix separated by '-'!")
         bview[i] = res[0]
         cview[i] = res[1]
 
